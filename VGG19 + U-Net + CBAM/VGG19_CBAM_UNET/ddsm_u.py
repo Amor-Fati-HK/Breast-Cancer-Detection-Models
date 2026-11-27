@@ -674,17 +674,16 @@ plt.tight_layout()
 plt.show()
 
 # %%
-def verifier_images_et_masques(csv_path="/home/bigbro/master_dataset.csv", num_samples=3):
-    print("Chargement du dataset...")
+def verify_images_and_masks(csv_path="/home/bigbro/master_dataset.csv", num_samples=3):
     df = pd.read_csv(csv_path, keep_default_na=False)
     
     df_valid = df[df['mask_status'] != 'n/a'].reset_index(drop=True)
     
     if len(df_valid) == 0:
-        print(" Aucun masque valide trouvé dans le CSV !")
+        print(" No valid mask found in the csv !")
         return
         
-    print(f" {len(df_valid)} cas avec masques trouvés. Tirage de {num_samples} exemples au hasard...")
+    print(f" {len(df_valid)} Mask case found. Taking {num_samples} random exmaples ......")
     
     samples = df_valid.sample(min(num_samples, len(df_valid)))
     
@@ -701,7 +700,7 @@ def verifier_images_et_masques(csv_path="/home/bigbro/master_dataset.csv", num_s
             img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         else:
             img = np.zeros((224, 224, 3), dtype=np.uint8)
-            print(f" Erreur lecture image : {img_path}")
+            print(f" Error reading image : {img_path}")
             
         full_mask = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE)
         if full_mask is not None:
@@ -718,7 +717,7 @@ def verifier_images_et_masques(csv_path="/home/bigbro/master_dataset.csv", num_s
                 mask_crop = np.zeros(img.shape[:2], dtype=np.uint8)
         else:
             mask_crop = np.zeros(img.shape[:2], dtype=np.uint8)
-            print(f" Erreur lecture masque : {mask_path}")
+            print(f" Error reading mask : {mask_path}")
             
         ax = axes[i]
         
@@ -746,8 +745,7 @@ def verifier_images_et_masques(csv_path="/home/bigbro/master_dataset.csv", num_s
     plt.tight_layout()
     plt.show()
 
-# Lance la vérification
-verifier_images_et_masques()
+verify_images_and_masks()
 
 # %%
 for layer in model.layers:
