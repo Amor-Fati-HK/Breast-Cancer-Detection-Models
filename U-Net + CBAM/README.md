@@ -1,6 +1,6 @@
 # CBAM-UNet Baseline
 
-This directory contains the implementation and experimental notebook of the CBAM-UNet baseline. It introduces spatial and channel attention mechanisms to the standard U-Net architecture.
+This directory contains the implementation and experimental notebook of the CBAM-UNet. It introduces spatial and channel attention mechanisms to the standard U-Net architecture.
 
 ---
 
@@ -8,6 +8,8 @@ This directory contains the implementation and experimental notebook of the CBAM
 The architecture integrates the Convolutional Block Attention Module (CBAM) (Woo et al., 2018) sequentially at the bottleneck and skip connections:
 * **Channel Attention:** Recalibrates feature maps to highlight pathologically relevant textures and ignore noise channels.
 * **Spatial Attention:** Generates a spatial activation map to focus exclusively on the lesion region while suppressing healthy tissue.
+
+![CBAM - U-Net Architecture](figures/UNET_CBAM.png)
 
 ---
 

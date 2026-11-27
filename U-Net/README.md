@@ -1,14 +1,16 @@
 # Standard U-Net Baseline
 
-This directory contains the implementation and experimental notebook of our standard U-Net baseline. It serves as our pure visual reference point (unimodal) for both datasets.
+This directory contains the implementation and experimental notebook of the standard U-Net.
 
 ---
 
 ## Architecture Summary
 The standard U-Net (Ronneberger, 2015) uses a symmetric U-shaped design:
-* **Contracting Path (Encoder):** Successive 3x3 convolutions and max-pooling to extract abstract features ("what").
-* **Expanding Path (Decoder):** Up-convolutions to reconstruct spatial resolution ("where").
+* **Contracting Path (Encoder):** Successive 3x3 convolutions and max-pooling to extract abstract features.
+* **Expanding Path (Decoder):** Up-convolutions to reconstruct spatial resolution.
 * **Skip Connections:** Directly transfers high-resolution features from the encoder to the decoder to preserve local spatial details.
+
+![U-Net Architecture](figures/UNET.png)
 
 ---
 
