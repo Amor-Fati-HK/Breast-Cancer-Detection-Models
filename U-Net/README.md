@@ -10,7 +10,7 @@ The standard U-Net (Ronneberger, 2015) uses a symmetric U-shaped design:
 * **Expanding Path (Decoder):** Up-convolutions to reconstruct spatial resolution.
 * **Skip Connections:** Directly transfers high-resolution features from the encoder to the decoder to preserve local spatial details.
 
-![U-Net Architecture](figures/UNET.png)
+![U-Net Architecture](/figures/UNET.png)
 
 ---
 

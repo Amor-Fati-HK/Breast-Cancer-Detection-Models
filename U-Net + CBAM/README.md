@@ -9,7 +9,7 @@ The architecture integrates the Convolutional Block Attention Module (CBAM) (Woo
 * **Channel Attention:** Recalibrates feature maps to highlight pathologically relevant textures and ignore noise channels.
 * **Spatial Attention:** Generates a spatial activation map to focus exclusively on the lesion region while suppressing healthy tissue.
 
-![CBAM - U-Net Architecture](figures/UNET_CBAM.png)
+![CBAM - U-Net Architecture](/figures/UNET_CBAM.png)
 
 ---
 

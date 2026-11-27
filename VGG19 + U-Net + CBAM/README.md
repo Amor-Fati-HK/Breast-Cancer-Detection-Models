@@ -12,7 +12,7 @@ The architecture replaces the standard U-Net contracting path with a deep, pre-t
   1. *Warm-up Phase:* The VGG19 encoder is frozen. Only the decoder and attention layers are trained.
   2. *Fine-Tuning Phase:* Deep convolutional blocks (blocks 4 & 5) are unfrozen with a low learning rate (1e-5) to adapt to radiological textures.
 
-![VGG19 + CBAM-U-Net Architecture](figures/VGG19_UNET_CBAM.png)
+![VGG19 + CBAM-U-Net Architecture](/figures/VGG19_UNET_CBAM.png)
 
 ---
 
