@@ -1,43 +1,34 @@
-# Breast Lesion Segmentation: From Unimodal Baselines to Multimodal VLMs
+# Breast Lesion Segmentation: Deep Learning Models
 
-This repository contains the complete codebase, architectures, and experimental notebooks developed for automatic breast lesion segmentation. Our research follows a progressive, pyramidal optimization strategy, transitioning from pure visual models to advanced multimodal vision-language architectures.
+This repository contains the codebase, model architectures, and training notebooks developed for automatic breast lesion segmentation and cancer detection. It showcases a progressive engineering approach, comparing standard convolutional architectures with attention mechanisms and deep transfer learning.
 
 ---
 
 ## Repository Structure
-Each directory contains the specific model architecture implementation, its training Jupyter Notebook, and a dedicated local `README.md` describing its hyperparameters and performance.
+Each directory contains the specific model architecture implementation, its training Jupyter Notebook, and a dedicated `README.md` detailing hyperparameters and evaluation metrics.
 
 ```text
-Projet_PFE_Models/
-├── figures/                       # Contains all architecture diagrams
+Breats_cancer_models/
+├── figures/                       # Architecture diagrams
 │   ├── unet_archi.png
 │   ├── cbam_archi.png
-│   ├── vgg_archi.png
-│   ├── clinicalbert_archi.png
-│   └── clipseg_sota_archi.png
+│   └── vgg_archi.png
 ├── main_gradio.py                 # Unified local Radiology Assistant UI
-├── U-Net/                         # 1. Standard visual baseline
+├── U-Net/                         # 1. Standard convolutional baseline
 │   ├── model.py, model.ipynb, README.md
-├── CBAM-UNet/                     # 2. Spatial & Channel attention baseline
+├── CBAM-UNet/                     # 2. Spatial & Channel attention network
 │   ├── model.py, model.ipynb, README.md
-├── VGG19-UNet/                    # 3. Transfer Learning baseline
-│   ├── model.py, model.ipynb, README.md
-├── ClinicalBERT/                  # 4. Naive multimodal hybrid (Feature modulation)
-│   ├── model.py, model.ipynb, README.md
-├── CLIPSeg-Refiner/               # 5. Final Multimodal SOTA (VLM + CNN)
+├── VGG19-UNet/                    # 3. Transfer Learning architecture
 │   ├── model.py, model.ipynb, README.md
 ├── .gitignore
-└── README.md                      # This global documentation file
+└── README.md                      # Project documentation
 ```
 
 ---
 
-# Experimental Progression (Summary)
+## Implemented Architectures
 
-* **1. U-Net (Standard Baseline):** Our spatial baseline. Accurate localization but suffers from excessive boundary smoothing.
-* **2. CBAM-UNet:** Integrates spatial and channel attention to suppress acoustic/tissue noise and improve low-contrast detection.
-* **3. VGG19-UNet:** Leverages pre-trained ImageNet weights for robust, deep texture extraction.
-* **4. ClinicalBERT (Naive Multimodal):** Injects clinical text representations (768-dim) at the bottleneck, introducing semantic-guided segmentation.
-* **5. CLIPSeg + Deep UNet (SOTA Final):** Our final contribution. Uses a pre-aligned vision-language latent space to guide a deep convolutional decoder, precisely "sculpting" tumor spicules.
+* **1. U-Net:** Standard encoder-decoder spatial baseline for medical image segmentation.
+* **2. CBAM-UNet:** Integrates Convolutional Block Attention Modules (spatial and channel attention) to suppress tissue noise and improve low-contrast lesion detection.
+* **3. VGG19-UNet:** Leverages pre-trained VGG19 weights for deeper feature extraction and sharper tumor boundary delineation.
 
----
